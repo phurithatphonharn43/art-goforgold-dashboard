@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Art GoforGold - Trading Community ที่ช่วยให้นักเทรดอยู่รอดในตลาดด้วยเครื่องมือที่มีสถิติรองรับ">
+  <title>Art GoforGold | Master Your Trade with Precision</title>
+
+  <!-- Google Fonts - Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              primary: '#D4AF37',
+              light: '#F4C430',
+              dark: '#B8860B'
+            },
+            dark: {
+              bg: '#0D0D0D',
+              card: '#1A1A1A',
+              secondary: '#2D2D2D',
+              border: '#3D3D3D'
+            }
+          },
+          fontFamily: {
+            kanit: ['Kanit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="font-kanit">
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between py-4">
+      <a href="#" class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 bg-gradient-to-br from-gold-light to-gold-dark rounded-lg flex items-center justify-center">
+          <i class="fa-solid fa-chart-line text-dark-bg"></i>
+        </div>
+        <span class="text-xl font-bold text-gradient">Art GoforGold</span>
+      </a>
+
+      <div class="nav-links flex items-center gap-2" id="nav-links">
+        <a href="#home" class="nav-link active">หน้าแรก</a>
+        <a href="#services" class="nav-link">เรียนรู้</a>
+        <a href="tools.html" class="nav-link">เครื่องมือ</a>
+        <a href="#partners" class="nav-link">Partners Affiliate</a>
+        <a href="#" class="btn-primary ml-4" onclick="joinDiscord()">
+          <i class="fab fa-discord mr-2"></i>เข้าร่วม Discord
+        </a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="inline-block px-4 py-2 bg-dark-secondary rounded-full text-gold-primary text-sm font-medium mb-6">
+          <i class="fas fa-star mr-2"></i>Trading Community #1 ของไทย
+        </span>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+          Master Your Trade<br>
+          <span class="text-gradient">with Precision</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-gray-400 mb-8 leading-relaxed">
+          เราคือกลุ่ม Community ที่ช่วยให้นักเทรดอยู่รอดในตลาดด้วยเครื่องมือที่มีสถิติรองรับ
+          พร้อมทีมงานคอยซัพพอร์ตและสังคมแบ่งปันความรู้
+        </p>
+
+        <div class="btn-group flex flex-wrap gap-4 justify-center">
+          <a href="#" class="btn-primary text-lg" onclick="joinDiscord()">
+            <i class="fab fa-discord mr-2"></i>เข้าร่วม Discord
+          </a>
+          <a href="#" class="btn-secondary text-lg" onclick="signUpPrivateClass()">
+            <i class="fas fa-graduation-cap mr-2"></i>สมัครเรียน Private Class
+          </a>
+        </div>
+
+        <div class="stats-grid mt-16">
+          <div class="stat-item">
+            <span class="stat-number" data-target="500">500</span>
+            <span class="stat-label">สมาชิก</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number text-gradient">57%</span>
+            <span class="stat-label">Win Rate เฉลี่ย</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="3">3</span>
+            <span class="stat-label">เครื่องมือหลัก</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="24">24</span>
+            <span class="stat-label">ชั่วโมง Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly Statistics Section -->
+  <section id="statistics" class="section bg-dark-bg">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h2 class="section-title">
+          <span class="text-gradient">Monthly Statistics</span>
+        </h2>
+        <p class="section-subtitle">
+          สถิติกำไร/ขาดทุนรายเดือน จากข้อมูลจริงของระบบ
+        </p>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="card card-gold text-center">
+          <div class="text-4xl font-bold text-green-500 mb-2" id="total-profit">+135.2%</div>
+          <div class="text-gray-400">กำไรสะสม (YTD)</div>
+        </div>
+        <div class="card card-gold text-center">
+          <div class="text-4xl font-bold text-gold-primary mb-2" id="avg-win-rate">59%</div>
+          <div class="text-gray-400">Win Rate เฉลี่ย</div>
+        </div>
+        <div class="card card-gold text-center">
+          <div class="text-4xl font-bold text-white mb-2" id="total-trades">598</div>
+          <div class="text-gray-400">จำนวนเทรดทั้งหมด</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3 class="chart-title">
+              <i class="fas fa-chart-bar text-gold-primary mr-2"></i>
+              กำไร/ขาดทุน รายเดือน
+            </h3>
+            <button class="btn-secondary py-2 px-4 text-sm" onclick="TradingCharts.refreshData()">
+              <i class="fas fa-sync-alt mr-1"></i>รีเฟรช
+            </button>
+          </div>
+          <div style="height: 300px;">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3 class="chart-title">
+              <i class="fas fa-percentage text-gold-primary mr-2"></i>
+              Win Rate รายเดือน
+            </h3>
+          </div>
+          <div style="height: 300px;">
+            <canvas id="winRateChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="data-error" class="text-center text-red-500 mt-4" style="display: none;"></div>
+    </div>
+  </section>
+
+  <!-- Service Overview Section -->
+  <section id="services" class="section" style="background: linear-gradient(180deg, #0D0D0D 0%, #1A1A1A 100%);">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h2 class="section-title">
+          <span class="text-gradient">Our Services</span>
+        </h2>
+        <p class="section-subtitle">
+          เครื่องมือและบริการที่ออกแบบมาเพื่อนักเทรดโดยเฉพาะ
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- GSS -->
+        <div class="card">
+          <div class="service-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="service-title">GSS - Gold Swing Strategy</h3>
+          <p class="service-desc">
+            กลยุทธ์เทรดทองด้วยเส้น Border Line พร้อมสัญญาณ Buy/Sell ที่ชัดเจน
+            Win Rate 57% (RR 1:2)
+          </p>
+          <a href="tools.html#gss" class="text-gold-primary hover:text-gold-light mt-4 inline-block">
+            ดูรายละเอียด <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- TTS -->
+        <div class="card">
+          <div class="service-icon">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h3 class="service-title">TTS - Trend Tunnel Strategy</h3>
+          <p class="service-desc">
+            ใช้หลัก SMC Concept ผสานกับเส้น Tunnel (งูหลาม)
+            กฎการเทรด 1 เส้น 1 ครั้ง
+          </p>
+          <a href="tools.html#tts" class="text-gold-primary hover:text-gold-light mt-4 inline-block">
+            ดูรายละเอียด <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- DZV -->
+        <div class="card">
+          <div class="service-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3 class="service-title">DZV - Daily Zone Volatility V.2</h3>
+          <p class="service-desc">
+            คำนวณสถิติ 30 วันย้อนหลัง แบ่ง 3 โซนตามความแรงของข่าว
+            พร้อม Dashboard Real-time
+          </p>
+          <a href="tools.html#dzv" class="text-gold-primary hover:text-gold-light mt-4 inline-block">
+            ดูรายละเอียด <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Private Class -->
+        <div class="card card-gold">
+          <div class="service-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h3 class="service-title">Private Class</h3>
+          <p class="service-desc">
+            คอร์สสอนตัวต่อตัว เน้นปูพื้นฐานและเทคนิคเฉพาะตัว
+            เหมาะสำหรับผู้ที่ต้องการพัฒนาตนเองอย่างจริงจัง
+          </p>
+          <a href="#" class="btn-primary mt-4" onclick="signUpPrivateClass()">
+            สมัครเรียน <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Discord Master Signal -->
+        <div class="card card-gold">
+          <div class="service-icon">
+            <i class="fab fa-discord"></i>
+          </div>
+          <h3 class="service-title">Discord Master Signal</h3>
+          <p class="service-desc">
+            กลุ่มนำเทรดและส่งสัญญาณแบบ Real-time
+            พร้อมการวิเคราะห์และสรุปผลประจำวัน
+          </p>
+          <a href="#" class="btn-primary mt-4" onclick="joinDiscord()">
+            เข้าร่วม <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Benefits Section -->
+  <section id="benefits" class="section bg-dark-bg">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h2 class="section-title">
+          <span class="text-gradient">Why Art GoforGold?</span>
+        </h2>
+        <p class="section-subtitle">
+          จุดเด่นที่ทำให้เราแตกต่างจากกลุ่มเทรดอื่นๆ
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        <!-- Risk Management -->
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">ระบบบริหารความเสี่ยง</h4>
+            <p class="text-gray-400">
+              เครื่องมือทุกตัวมีการกำหนด Risk:Reward ที่ชัดเจน
+              พร้อมกฎการจัดการเงินทุนที่เข้มงวด
+            </p>
+          </div>
+        </div>
+
+        <!-- Community -->
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">สังคมแบ่งปันความรู้</h4>
+            <p class="text-gray-400">
+              เข้าถึงกลุ่มนักเทรดคุณภาพที่พร้อมแบ่งปันประสบการณ์
+              และเทคนิคการเทรดอย่างไม่มีกั๊ก
+            </p>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Support ตลอด 24 ชั่วโมง</h4>
+            <p class="text-gray-400">
+              ทีมงานพร้อมตอบคำถามและให้ความช่วยเหลือ
+              ตลอดการใช้งานเครื่องมือ
+            </p>
+          </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">สถิติโปร่งใส</h4>
+            <p class="text-gray-400">
+              ทุกเครื่องมือมีการเก็บสถิติอย่างเป็นระบบ
+              สามารถตรวจสอบผลลัพธ์ได้จริง
+            </p>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">คอร์สเรียนคุณภาพ</h4>
+            <p class="text-gray-400">
+              เนื้อหาครอบคลุมตั้งแต่พื้นฐานจนถึงขั้นสูง
+              เหมาะกับทุกระดับประสบการณ์
+            </p>
+          </div>
+        </div>
+
+        <!-- Real-time -->
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">สัญญาณ Real-time</h4>
+            <p class="text-gray-400">
+              รับสัญญาณเทรดทันทีผ่าน Discord
+              ไม่พลาดทุกโอกาสในการทำกำไร
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section"
+    style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(13, 13, 13, 1) 50%, rgba(184, 134, 11, 0.1) 100%);">
+    <div class="container text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">
+        พร้อมที่จะเริ่มต้น<span class="text-gradient">เส้นทางนักเทรดมืออาชีพ</span>?
+      </h2>
+      <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+        เข้าร่วมกับ Community ของเราวันนี้ และเริ่มต้นเทรดอย่างมีระบบ
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#" class="btn-primary text-lg" onclick="joinDiscord()">
+          <i class="fab fa-discord mr-2"></i>เข้าร่วม Discord
+        </a>
+        <a href="#" class="btn-secondary text-lg" onclick="signUpPrivateClass()">
+          <i class="fas fa-graduation-cap mr-2"></i>สมัครเรียน Private Class
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-gold-light to-gold-dark rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-chart-line text-dark-bg"></i>
+            </div>
+            <span class="text-xl font-bold text-gradient">Art GoforGold</span>
+          </div>
+          <p class="text-gray-400">
+            Trading Community ที่ช่วยให้นักเทรดอยู่รอดในตลาดด้วยเครื่องมือที่มีสถิติรองรับ
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <a href="#home" class="footer-link">หน้าแรก</a>
+          <a href="#statistics" class="footer-link">สถิติ</a>
+          <a href="#services" class="footer-link">บริการ</a>
+          <a href="tools.html" class="footer-link">เครื่องมือ</a>
+        </div>
+
+        <div>
+          <h4 class="footer-title">เครื่องมือ</h4>
+          <a href="tools.html#gss" class="footer-link">GSS - Gold Swing Strategy</a>
+          <a href="tools.html#tts" class="footer-link">TTS - Trend Tunnel Strategy</a>
+          <a href="tools.html#dzv" class="footer-link">DZV - Daily Zone Volatility</a>
+        </div>
+
+        <div>
+          <h4 class="footer-title">ติดต่อเรา</h4>
+          <a href="#" class="footer-link" onclick="joinDiscord()">
+            <i class="fab fa-discord mr-2"></i>Discord
+          </a>
+          <a href="#" class="footer-link">
+            <i class="fab fa-facebook mr-2"></i>Facebook
+          </a>
+          <a href="#" class="footer-link">
+            <i class="fab fa-line mr-2"></i>Line Official
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Art GoforGold. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+
+</html>

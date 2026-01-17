@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Art GoforGold Tools - GSS, TTS, DZV เครื่องมือเทรดคุณภาพ">
+    <title>เครื่องมือ | Art GoforGold</title>
+
+    <!-- Google Fonts - Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            primary: '#D4AF37',
+                            light: '#F4C430',
+                            dark: '#B8860B'
+                        },
+                        dark: {
+                            bg: '#0D0D0D',
+                            card: '#1A1A1A',
+                            secondary: '#2D2D2D',
+                            border: '#3D3D3D'
+                        }
+                    },
+                    fontFamily: {
+                        kanit: ['Kanit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="font-kanit">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between py-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-gold-light to-gold-dark rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line text-dark-bg"></i>
+                </div>
+                <span class="text-xl font-bold text-gradient">Art GoforGold</span>
+            </a>
+
+            <div class="nav-links flex items-center gap-2" id="nav-links">
+                <a href="index.html" class="nav-link">หน้าแรก</a>
+                <a href="index.html#services" class="nav-link">เรียนรู้</a>
+                <a href="tools.html" class="nav-link active">เครื่องมือ</a>
+                <a href="index.html#partners" class="nav-link">Partners Affiliate</a>
+                <a href="#" class="btn-primary ml-4" onclick="joinDiscord()">
+                    <i class="fab fa-discord mr-2"></i>เข้าร่วม Discord
+                </a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-12 bg-dark-bg">
+        <div class="container">
+            <div class="text-center">
+                <span
+                    class="inline-block px-4 py-2 bg-dark-secondary rounded-full text-gold-primary text-sm font-medium mb-4">
+                    <i class="fas fa-tools mr-2"></i>Trading Tools
+                </span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="text-gradient">เครื่องมือสำหรับนักเทรด</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    เครื่องมือที่ออกแบบมาพร้อมสถิติรองรับ ช่วยให้คุณเทรดได้อย่างมีระบบ
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Tab Section -->
+    <section class="section bg-dark-bg">
+        <div class="container">
+            <!-- Tab Navigation -->
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="gss">
+                    <i class="fas fa-chart-line mr-2"></i>GSS
+                </button>
+                <button class="tab-btn" data-tab="tts">
+                    <i class="fas fa-layer-group mr-2"></i>TTS
+                </button>
+                <button class="tab-btn" data-tab="dzv">
+                    <i class="fas fa-bolt mr-2"></i>DZV
+                </button>
+            </div>
+
+            <!-- GSS Content -->
+            <div id="gss" class="tab-content active">
+                <div class="card mb-8">
+                    <div class="tool-header">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">GSS - Gold Swing Strategy</h2>
+                            <span class="tool-badge">Win Rate 57%</span>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-400 text-lg mb-6">
+                        กลยุทธ์สำหรับเทรดทองคำ (XAUUSD) โดยใช้หลักการของเส้น Border Line
+                        เพื่อระบุจุด Buy/Sell ที่มีความแม่นยำสูง พร้อม Risk:Reward ที่คุ้มค่า
+                    </p>
+
+                    <div class="tool-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-border-all"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Border Line (เส้นขอบ)</h4>
+                                <p class="text-gray-400 text-sm">กำหนดขอบเขตของราคาเพื่อหาจุดเข้าเทรดที่เหมาะสม</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">สัญญาณ Buy/Sell</h4>
+                                <p class="text-gray-400 text-sm">สัญญาณที่ชัดเจนเมื่อราคาถึงขอบ พร้อมเงื่อนไขการยืนยัน
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Win Rate 57%</h4>
+                                <p class="text-gray-400 text-sm">สถิติความแม่นยำจากการเทรดจริงหลายร้อยครั้ง</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Risk:Reward 1:2</h4>
+                                <p class="text-gray-400 text-sm">อัตราส่วน Risk ต่อ Reward ที่ทำกำไรได้ในระยะยาว</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GSS Rules -->
+                    <div class="mt-8 p-6 bg-dark-secondary rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-gold-primary">
+                            <i class="fas fa-book mr-2"></i>กฎการเทรด GSS
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>รอราคาถึง Border Line ก่อนพิจารณาเข้าเทรด</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>ดูสัญญาณยืนยันจาก Candlestick Pattern ที่ขอบ</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>ตั้ง Stop Loss ไม่เกิน 50 pips จากจุดเข้า</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>Take Profit ที่ 100 pips (RR 1:2)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-yellow-500 mt-1"><i class="fas fa-exclamation-triangle"></i></span>
+                                <span>หลีกเลี่ยงการเทรดช่วงข่าวสำคัญ</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TTS Content -->
+            <div id="tts" class="tab-content">
+                <div class="card mb-8">
+                    <div class="tool-header">
+                        <div class="service-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">TTS - Trend Tunnel Strategy</h2>
+                            <span class="tool-badge">SMC Concept</span>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-400 text-lg mb-6">
+                        กลยุทธ์ที่ผสมผสาน Smart Money Concept (SMC) กับเส้น Tunnel (งูหลาม)
+                        เพื่อระบุทิศทางแนวโน้มหลักและจุดเข้าเทรดที่ปลอดภัย
+                    </p>
+
+                    <div class="tool-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">SMC Concept</h4>
+                                <p class="text-gray-400 text-sm">ใช้หลักการ Smart Money Concept วิเคราะห์ตลาด</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">เส้น Tunnel (งูหลาม)</h4>
+                                <p class="text-gray-400 text-sm">เส้นแสดงขอบเขตแนวโน้มที่ราคาจะเคลื่อนที่</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-arrows-alt-v"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Long/Short Signal</h4>
+                                <p class="text-gray-400 text-sm">สัญญาณชัดเจนสำหรับเปิด Long หรือ Short</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-ruler-horizontal"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">กฎ 1 เส้น 1 ครั้ง</h4>
+                                <p class="text-gray-400 text-sm">เทรดได้ 1 ครั้งต่อ 1 เส้น Tunnel เท่านั้น</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TTS Rules -->
+                    <div class="mt-8 p-6 bg-dark-secondary rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-gold-primary">
+                            <i class="fas fa-book mr-2"></i>กฎการเทรด TTS
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>ระบุทิศทางแนวโน้มหลักจาก Higher Timeframe</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>รอราคาแตะหรือเข้าใกล้เส้น Tunnel</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>เปิดเทรดตามทิศทาง Tunnel (Long/Short)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-yellow-500 mt-1"><i class="fas fa-exclamation-triangle"></i></span>
+                                <span><strong>1 เส้น 1 ครั้ง</strong> - ห้ามเทรดซ้ำในเส้นเดิม</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-500 mt-1"><i class="fas fa-check-circle"></i></span>
+                                <span>ตั้ง SL ด้านนอก Tunnel, TP ที่เส้นตรงข้าม</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DZV Content -->
+            <div id="dzv" class="tab-content">
+                <div class="card mb-8">
+                    <div class="tool-header">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">DZV - Daily Zone Volatility V.2</h2>
+                            <span class="tool-badge">Real-time Dashboard</span>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-400 text-lg mb-6">
+                        เครื่องมือวิเคราะห์ความผันผวนรายวัน โดยคำนวณจากสถิติ 30 วันย้อนหลัง
+                        แบ่งโซนตามความแรงของข่าว พร้อม Dashboard แสดงผลแบบ Real-time
+                    </p>
+
+                    <div class="tool-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">สถิติ 30 วันย้อนหลัง</h4>
+                                <p class="text-gray-400 text-sm">คำนวณจากข้อมูลจริง 30 วันล่าสุด</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">3 โซนข่าว</h4>
+                                <p class="text-gray-400 text-sm">แบ่งโซนตามความแรงของข่าว (Low/Medium/High)</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Dashboard Real-time</h4>
+                                <p class="text-gray-400 text-sm">แสดงผลแบบเรียลไทม์ อัพเดตตลอดเวลา</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Volatility Range</h4>
+                                <p class="text-gray-400 text-sm">คาดการณ์ช่วงราคาที่อาจเคลื่อนไหว</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DZV Zones -->
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-6 bg-green-900/30 border border-green-500/30 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🟢</div>
+                            <h4 class="font-semibold text-green-400 mb-2">Low Impact Zone</h4>
+                            <p class="text-gray-400 text-sm">ข่าวผลกระทบต่ำ<br>ความผันผวน &lt; 50 pips</p>
+                        </div>
+
+                        <div class="p-6 bg-yellow-900/30 border border-yellow-500/30 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🟡</div>
+                            <h4 class="font-semibold text-yellow-400 mb-2">Medium Impact Zone</h4>
+                            <p class="text-gray-400 text-sm">ข่าวผลกระทบปานกลาง<br>ความผันผวน 50-100 pips</p>
+                        </div>
+
+                        <div class="p-6 bg-red-900/30 border border-red-500/30 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🔴</div>
+                            <h4 class="font-semibold text-red-400 mb-2">High Impact Zone</h4>
+                            <p class="text-gray-400 text-sm">ข่าวผลกระทบสูง<br>ความผันผวน &gt; 100 pips</p>
+                        </div>
+                    </div>
+
+                    <!-- DZV Features -->
+                    <div class="mt-8 p-6 bg-dark-secondary rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-gold-primary">
+                            <i class="fas fa-cog mr-2"></i>ฟีเจอร์ DZV Dashboard
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-gold-primary mt-1"><i class="fas fa-star"></i></span>
+                                <span>แสดง Expected Range ประจำวันตามสถิติ</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-gold-primary mt-1"><i class="fas fa-star"></i></span>
+                                <span>แจ้งเตือนเมื่อราคาถึงขอบ Zone</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-gold-primary mt-1"><i class="fas fa-star"></i></span>
+                                <span>ปฏิทินข่าวเศรษฐกิจพร้อมระดับผลกระทบ</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-gold-primary mt-1"><i class="fas fa-star"></i></span>
+                                <span>สรุปสถิติ Win/Loss ของแต่ละ Zone</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section"
+        style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(13, 13, 13, 1) 50%, rgba(184, 134, 11, 0.1) 100%);">
+        <div class="container text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                พร้อมใช้งาน<span class="text-gradient">เครื่องมือระดับมืออาชีพ</span>?
+            </h2>
+            <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+                เข้าถึงเครื่องมือทั้งหมดผ่าน Discord Master Signal หรือเรียนรู้อย่างละเอียดใน Private Class
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#" class="btn-primary text-lg" onclick="joinDiscord()">
+                    <i class="fab fa-discord mr-2"></i>เข้าร่วม Discord
+                </a>
+                <a href="#" class="btn-secondary text-lg" onclick="signUpPrivateClass()">
+                    <i class="fas fa-graduation-cap mr-2"></i>สมัครเรียน Private Class
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-br from-gold-light to-gold-dark rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line text-dark-bg"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gradient">Art GoforGold</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Trading Community ที่ช่วยให้นักเทรดอยู่รอดในตลาดด้วยเครื่องมือที่มีสถิติรองรับ
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <a href="index.html" class="footer-link">หน้าแรก</a>
+                    <a href="index.html#statistics" class="footer-link">สถิติ</a>
+                    <a href="index.html#services" class="footer-link">บริการ</a>
+                    <a href="tools.html" class="footer-link">เครื่องมือ</a>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">เครื่องมือ</h4>
+                    <a href="#" class="footer-link" onclick="document.querySelector('[data-tab=gss]').click()">GSS -
+                        Gold Swing Strategy</a>
+                    <a href="#" class="footer-link" onclick="document.querySelector('[data-tab=tts]').click()">TTS -
+                        Trend Tunnel Strategy</a>
+                    <a href="#" class="footer-link" onclick="document.querySelector('[data-tab=dzv]').click()">DZV -
+                        Daily Zone Volatility</a>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">ติดต่อเรา</h4>
+                    <a href="#" class="footer-link" onclick="joinDiscord()">
+                        <i class="fab fa-discord mr-2"></i>Discord
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fab fa-facebook mr-2"></i>Facebook
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fab fa-line mr-2"></i>Line Official
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Art GoforGold. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+
+    <!-- Handle Hash Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && ['gss', 'tts', 'dzv'].includes(hash)) {
+                const tabBtn = document.querySelector(`[data-tab="${hash}"]`);
+                if (tabBtn) {
+                    tabBtn.click();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

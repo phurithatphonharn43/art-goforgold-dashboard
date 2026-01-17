@@ -1,0 +1,5 @@
+.gemini/
+.agent/
+brain/
+*.log
+node_modules/
